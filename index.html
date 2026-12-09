@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELOURA ATELIER | Hair, Skin &amp; Beauty Salon — Pink Theme (Concept Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET (SALON ROSE & BLUSH PINK THEME)
+       ========================================================================== */
+    :root {
+      --bg-primary: #100b0e;
+      --bg-secondary: #171014;
+      --bg-card: #21161c;
+      --bg-glass: rgba(23, 16, 20, 0.84);
+      --accent: #f472b6;
+      --accent-bright: #fbcfe8;
+      --accent-deep: #db2777;
+      --accent-glow: rgba(244, 114, 182, 0.28);
+      --text-main: #fdf8fb;
+      --text-muted: #c2aeb8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(244, 114, 182, 0.38);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --container-max: 1240px;
+      --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.68;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ==========================================================================
+       2. CLIENT DEMO DISCLAIMER MODAL & TOP RIBBON
+       ========================================================================== */
+    .demo-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(9, 5, 8, 0.92);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .demo-modal-backdrop.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .demo-modal-card {
+      background: linear-gradient(155deg, #281922, #140d11);
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), 0 0 45px var(--accent-glow);
+      border-radius: var(--radius-lg);
+      max-width: 530px;
+      width: 100%;
+      padding: 2.35rem 2rem;
+      text-align: center;
+    }
+
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(244, 114, 182, 0.16);
+      color: var(--accent-bright);
+      border: 1px solid var(--border-accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+    }
+
+    .demo-modal-card h2 {
+      font-size: 2.05rem;
+      margin-bottom: 0.85rem;
+      color: #fff;
+    }
+
+    .demo-modal-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .sinhala-notice {
+      background: rgba(244, 114, 182, 0.06);
+      border-left: 3px solid var(--accent);
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      color: #fce7f3;
+      font-size: 0.88rem;
+      text-align: left;
+      margin: 1.15rem 0 1.6rem;
+    }
+
+    .demo-top-ribbon {
+      background: linear-gradient(90deg, #be185d, #f472b6, #be185d);
+      color: #12090e;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.45rem 1rem;
+      position: relative;
+      z-index: 1001;
+    }
+
+    /* ==========================================================================
+       3. BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.88rem 1.75rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), #ec4899);
+      color: #12090e;
+      box-shadow: 0 10px 26px var(--accent-glow);
+    }
+
+    .btn-accent:hover {
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(244, 114, 182, 0.42);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent-bright);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(16, 11, 14, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.55rem;
+      letter-spacing: 0.05em;
+      color: #fff;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      background: rgba(244, 114, 182, 0.12);
+      color: var(--accent-bright);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-bright);
+    }
+
+    .mobile-toggle {
+      display: none;
+      color: #fff;
+      font-size: 1.6rem;
+      padding: 0.35rem;
+    }
+
+    /* ==========================================================================
+       5. FULL-WIDTH RESPONSIVE HERO SECTION (DESKTOP, TABLET & MOBILE)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      min-height: clamp(590px, 90vh, 940px);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #140d11;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+      filter: brightness(0.56) contrast(1.06);
+      transform: scale(1.02);
+      transition: transform 9s ease-out;
+    }
+
+    .hero:hover .hero-bg {
+      transform: scale(1.06);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(90deg, rgba(16, 11, 14, 0.93) 0%, rgba(28, 14, 23, 0.68) 55%, rgba(16, 11, 14, 0.32) 100%),
+        linear-gradient(180deg, rgba(16, 11, 14, 0.28) 0%, rgba(16, 11, 14, 0.97) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      padding: 4.5rem 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(244, 114, 182, 0.15);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-bright);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      color: #f3e6ee;
+      max-width: 590px;
+      margin-bottom: 2.15rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-accent);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65), 0 0 30px rgba(244, 114, 182, 0.12);
+    }
+
+    .hero-card h3 {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .studio-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .studio-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+    }
+
+    .studio-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .studio-list span {
+      color: var(--text-muted);
+    }
+
+    .studio-list strong {
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       6. METRICS BAR
+       ========================================================================== */
+    .metrics-bar {
+      position: relative;
+      z-index: 4;
+      margin-top: -2.25rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem 1.5rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .metric-box {
+      text-align: center;
+    }
+
+    .metric-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 3vw, 2.55rem);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .metric-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ==========================================================================
+       7. GENERAL SECTION LAYOUT & PILLARS
+       ========================================================================== */
+    .section {
+      padding: 5.25rem 0;
+    }
+
+    .section-alt {
+      background: var(--bg-secondary);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.15rem, 3.9vw, 3.2rem);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.75rem;
+      transition: var(--transition);
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-accent);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5), 0 0 24px rgba(244, 114, 182, 0.1);
+    }
+
+    .pillar-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(244, 114, 182, 0.14);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-bright);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .pillar-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* ==========================================================================
+       8. INTERACTIVE SERVICES & PACKAGES
+       ========================================================================== */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .tab-btn {
+      padding: 0.58rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: linear-gradient(135deg, var(--accent), #ec4899);
+      color: #12090e;
+      border-color: var(--accent);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-item-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-accent);
+    }
+
+    .service-photo {
+      height: 220px;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 1rem;
+    }
+
+    .service-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(16, 11, 14, 0.92) 100%);
+    }
+
+    .badge-cat, .badge-price {
+      position: relative;
+      z-index: 2;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .badge-cat {
+      background: rgba(16, 11, 14, 0.86);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-bright);
+    }
+
+    .badge-price {
+      background: var(--accent);
+      color: #12090e;
+    }
+
+    .service-content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-content h3 {
+      font-size: 1.48rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .service-content p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .service-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .service-meta a {
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       9. STEP-BY-STEP APPOINTMENT PROCESS
+       ========================================================================== */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.35rem;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.75rem 1.5rem;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .step-card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.85rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       10. STYLISTS & CLIENT REVIEWS
+       ========================================================================== */
+    .team-grid, .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stylist-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .stylist-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-accent);
+    }
+
+    .stylist-avatar {
+      height: 240px;
+      background-size: cover;
+      background-position: center top;
+    }
+
+    .stylist-info {
+      padding: 1.45rem;
+    }
+
+    .stylist-info h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .stylist-role {
+      color: var(--accent-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .stylist-info p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .stars {
+      color: var(--accent);
+      font-size: 0.92rem;
+      letter-spacing: 0.1em;
+    }
+
+    .review-quote {
+      color: #f8eef4;
+      font-size: 0.92rem;
+      font-style: italic;
+    }
+
+    .reviewer-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .reviewer-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       11. APPOINTMENT BOOKING SECTION
+       ========================================================================== */
+    .booking-panel {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem;
+    }
+
+    .contact-stack {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(244, 114, 182, 0.14);
+      color: var(--accent-bright);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .appt-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 0.38rem;
+    }
+
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.25s ease;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus,
+    .input-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .appt-success {
+      display: none;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       12. FOOTER
+       ========================================================================== */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 3.5rem 0 2rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-cols h4 {
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-cols ul {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .footer-cols a:hover {
+      color: var(--accent-bright);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-cols {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-overlay {
+        background: linear-gradient(180deg, rgba(16, 11, 14, 0.72) 0%, rgba(16, 11, 14, 0.96) 100%);
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pillars-grid,
+      .services-grid,
+      .team-grid,
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .booking-panel {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #140d11;
+        border-bottom: 1px solid var(--border-subtle);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1.15rem;
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 84vh;
+      }
+
+      .pillars-grid,
+      .services-grid,
+      .process-grid,
+      .team-grid,
+      .reviews-grid,
+      .footer-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       CLIENT DEMO DISCLAIMER MODAL (APPEARS FIRST BEFORE VIEWING)
+       ======================================================================== -->
+  <div class="demo-modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="demo-modal-card">
+      <div class="demo-pill">🌸 Pink Salon Concept Demo</div>
+      <h2 id="demoModalTitle">Concept Demo Preview Only</h2>
+      <p>
+        Please note that this is a <strong>design &amp; layout demonstration</strong> created to showcase responsive structure, menu filtering, and booking UI for clients. All salon names, pricing, and details shown are sample placeholders—not a real business.
+      </p>
+      <div class="sinhala-notice">
+        <strong>දැනුම්දීමයි:</strong> මෙය වෙබ් අඩවියේ පෙනුම සහ ක්‍රියාකාරීත්වය පෙන්වීම සඳහා නිර්මාණය කළ <strong>Demo (ආදර්ශ) පිටුවක්</strong> පමණි. මෙහි ඇති විස්තර සැබෑ Salon එකක තොරතුරු නොවේ.
+      </div>
+      <button class="btn btn-accent" id="acceptDemoBtn" style="width: 100%;">
+        Continue to Pink Salon Demo →
+      </button>
+    </div>
+  </div>
+
+  <!-- TOP DEMO RIBBON -->
+  <div class="demo-top-ribbon">
+    DEMO PREVIEW ONLY — Rose &amp; Blush Concept Salon Showcase (Placeholder Content &amp; Sample Pricing)
+  </div>
+
+  <!-- ========================================================================
+       NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo">
+        <span class="brand-mark">🌸</span>
+        <span>VELOURA <span style="color: var(--accent);">ATELIER</span></span>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Studio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#artists">Stylists</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#book" class="btn btn-accent" style="padding: 0.55rem 1.15rem; font-size: 0.84rem;">Book Visit</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       FULL-WIDTH RESPONSIVE HERO SECTION
+       ======================================================================== -->
+  <section class="hero" id="home">
+    <img
+      src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2000&q=80"
+      alt="Modern beauty and hair salon interior"
+      class="hero-bg"
+    />
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-tag">Hair • Skin • Modern Grooming</div>
+          <h1>Effortless <em>Radiance</em> &amp; Precision Styling.</h1>
+          <p>
+            Step into a calm, contemporary salon sanctuary offering tailored haircuts, dimensional color, restorative facials, and refined grooming crafted around your features.
+          </p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-accent">Book an Appointment</a>
+            <a href="#services" class="btn btn-ghost">View Services &amp; Rates</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Salon Schedule & Availability">
+          <h3>
+            <span>Studio Hours</span>
+            <span style="color: var(--accent-bright); font-size: 0.78rem; font-family: 'Plus Jakarta Sans', sans-serif;">● ACCEPTING BOOKINGS</span>
+          </h3>
+          <ul class="studio-list">
+            <li>
+              <span>Tuesday – Friday</span>
+              <strong>9:00 AM – 8:00 PM</strong>
+            </li>
+            <li>
+              <span>Saturday – Sunday</span>
+              <strong>8:30 AM – 8:30 PM</strong>
+            </li>
+            <li>
+              <span>Bridal &amp; VIP Suites</span>
+              <strong>Private Booking</strong>
+            </li>
+            <li>
+              <span>Complimentary Consult</span>
+              <strong>Included</strong>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       METRICS BAR
+       ======================================================================== -->
+  <section class="metrics-bar">
+    <div class="container">
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-num">12+</div>
+          <div class="metric-text">Years Styling Excellence</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num">15</div>
+          <div class="metric-text">Senior Stylists &amp; Artists</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num">4.9 ★</div>
+          <div class="metric-text">Verified Client Rating</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-num">100%</div>
+          <div class="metric-text">Hygienic &amp; Sanitized Tools</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STUDIO PHILOSOPHY / PILLARS
+       ======================================================================== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Why Veloura Atelier</span>
+        <h2>Elevated Care Without the Rush</h2>
+        <p>Designed with warm lighting, ergonomic wash lounges, and professional-grade formulations for healthy hair and glowing skin.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div class="pillar-icon">✂️</div>
+          <h3>Bespoke Cut &amp; Color</h3>
+          <p>Every style is customized to your face shape, hair texture, and daily maintenance routine—never a one-size-fits-all cut.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon">✨</div>
+          <h3>Skin-First Treatments</h3>
+          <p>Gentle hydrafacials, brightening rituals, and barrier-repair therapies suited for tropical and sensitive skin types.</p>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon">🌸</div>
+          <h3>Gentle, Proven Formulas</h3>
+          <p>Ammonia-conscious color systems, nourishing keratin treatments, and sterilized instruments at every station.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       INTERACTIVE SERVICES & PACKAGES
+       ======================================================================== -->
+  <section class="section section-alt" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Service Menu</span>
+        <h2>Signature Treatments &amp; Packages</h2>
+        <p>Filter by category to explore sample treatments, estimated durations, and starting rates.</p>
+      </div>
+
+      <div class="filter-tabs" role="tablist">
+        <button class="tab-btn active" data-filter="all">All Services</button>
+        <button class="tab-btn" data-filter="hair">Hair Studio</button>
+        <button class="tab-btn" data-filter="skin">Skin &amp; Facial</button>
+        <button class="tab-btn" data-filter="grooming">Grooming &amp; Bridal</button>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-item-card" data-filter="hair">
+          <div class="service-photo" style="background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=80');">
+            <span class="badge-cat">Hair Studio</span>
+            <span class="badge-price">From LKR 4,500</span>
+          </div>
+          <div class="service-content">
+            <div>
+              <h3>Precision Cut &amp; Blowout</h3>
+              <p>Consultation, relaxing scalp cleanse, precision layered or tailored cut, and smooth bouncy blowout finish.</p>
+            </div>
+            <div class="service-meta">
+              <span>~60 Mins</span>
+              <a href="#book">Book Session →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-item-card" data-filter="skin">
+          <div class="service-photo" style="background-image: url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80');">
+            <span class="badge-cat">Skin &amp; Facial</span>
+            <span class="badge-price">From LKR 7,900</span>
+          </div>
+          <div class="service-content">
+            <div>
+              <h3>Luminous Hydra-Glow Facial</h3>
+              <p>Deep pore cleansing, gentle exfoliation, hydration infusion, and cooling lymphatic massage for radiant skin.</p>
+            </div>
+            <div class="service-meta">
+              <span>~75 Mins</span>
+              <a href="#book">Book Session →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-item-card" data-filter="grooming">
+          <div class="service-photo" style="background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=80');">
+            <span class="badge-cat">Grooming &amp; Bridal</span>
+            <span class="badge-price">From LKR 3,800</span>
+          </div>
+          <div class="service-content">
+            <div>
+              <h3>Executive Grooming &amp; Beard Sculpt</h3>
+              <p>Sharp fade or scissor cut, hot-towel razor beard detailing, and revitalizing brow &amp; skin finish.</p>
+            </div>
+            <div class="service-meta">
+              <span>~45 Mins</span>
+              <a href="#book">Book Session →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       STEP-BY-STEP CLIENT EXPERIENCE
+       ======================================================================== -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">How It Works</span>
+        <h2>Your Four-Step Salon Journey</h2>
+        <p>A smooth, unhurried visit from the moment you walk in until you step out confident.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Style &amp; Skin Check</h3>
+          <p>We discuss your goals, lifestyle, and hair/skin condition before starting any service.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Relaxing Prep</h3>
+          <p>Enjoy a calm lounge welcome and soothing wash or prep tailored to your treatment.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Expert Craft</h3>
+          <p>Your stylist or aesthetician executes the cut, color, or facial with careful attention to detail.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Finish &amp; Care Tips</h3>
+          <p>We style your final look and share simple home-care tips to keep results lasting longer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MASTER STYLISTS TEAM
+       ======================================================================== -->
+  <section class="section section-alt" id="artists">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Meet the Team</span>
+        <h2>Creative Directors &amp; Specialists</h2>
+        <p>Experienced professionals dedicated to modern techniques and attentive client care.</p>
+      </div>
+
+      <div class="team-grid">
+        <article class="stylist-card">
+          <div class="stylist-avatar" style="background-image: url('https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="stylist-info">
+            <h3>Nadia Fernando</h3>
+            <span class="stylist-role">Creative Hair Director</span>
+            <p>Specializes in precision framing cuts, dimensional balayage, and healthy glossing.</p>
+          </div>
+        </article>
+
+        <article class="stylist-card">
+          <div class="stylist-avatar" style="background-image: url('https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="stylist-info">
+            <h3>Kavindi Senanayake</h3>
+            <span class="stylist-role">Lead Skin &amp; Facialist</span>
+            <p>Focused on barrier restoration, deep hydration facials, and event-ready skin prep.</p>
+          </div>
+        </article>
+
+        <article class="stylist-card">
+          <div class="stylist-avatar" style="background-image: url('https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="stylist-info">
+            <h3>Rohan Perera</h3>
+            <span class="stylist-role">Senior Grooming Specialist</span>
+            <p>Known for clean textured crops, sharp beard lineups, and classic editorial styling.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CLIENT TESTIMONIALS
+       ======================================================================== -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Client Impressions</span>
+        <h2>What Guests Say</h2>
+        <p>Sample client feedback illustrating how testimonials build trust on a salon website.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-quote" style="margin-top: 0.75rem;">
+              "The atmosphere is so calm and welcoming. My layers grew out naturally without losing shape, and the blowout lasted for days."
+            </p>
+          </div>
+          <div>
+            <div class="reviewer-name">Dilani Silva</div>
+            <div class="reviewer-sub">Hair Cut &amp; Styling Guest</div>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-quote" style="margin-top: 0.75rem;">
+              "Zero rush, clear guidance on what my skin needed, and an instant healthy glow before an important event."
+            </p>
+          </div>
+          <div>
+            <div class="reviewer-name">Tharindu Wijesinghe</div>
+            <div class="reviewer-sub">Facial &amp; Grooming Guest</div>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-quote" style="margin-top: 0.75rem;">
+              "Easy booking experience, clean studio, and consistent results every single visit."
+            </p>
+          </div>
+          <div>
+            <div class="reviewer-name">Amanda De Silva</div>
+            <div class="reviewer-sub">Regular Studio Member</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       APPOINTMENT BOOKING SECTION
+       ======================================================================== -->
+  <section class="section section-alt" id="book">
+    <div class="container">
+      <div class="booking-panel">
+        <div>
+          <span class="eyebrow">Reserve Your Chair</span>
+          <h2 style="font-size: 2.3rem; margin-bottom: 0.85rem;">Book an Appointment</h2>
+          <p style="color: var(--text-muted);">
+            Select your preferred service, date, and time. Our front desk confirms bookings promptly via call or WhatsApp.
+          </p>
+
+          <div class="contact-stack">
+            <div class="contact-row">
+              <div class="contact-badge">📍</div>
+              <div>
+                <strong>Salon Location</strong>
+                <div style="color: var(--text-muted); font-size: 0.9rem;">No. 14, Havelock Road, Colombo 05 (Sample Address)</div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-badge">📞</div>
+              <div>
+                <strong>Booking Line</strong>
+                <div style="color: var(--text-muted); font-size: 0.9rem;">+94 11 456 7890 (Sample Number)</div>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-badge">🕒</div>
+              <div>
+                <strong>Opening Days</strong>
+                <div style="color: var(--text-muted); font-size: 0.9rem;">Tue – Sun • Closed Mondays for Staff Training</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="appt-form" id="apptForm">
+          <div class="form-grid-2">
+            <div class="input-group">
+              <label for="apptName">Your Name</label>
+              <input type="text" id="apptName" placeholder="e.g. Sachini Perera" required />
+            </div>
+            <div class="input-group">
+              <label for="apptPhone">Mobile / WhatsApp</label>
+              <input type="tel" id="apptPhone" placeholder="+94 71 234 5678" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="input-group">
+              <label for="apptService">Service</label>
+              <select id="apptService">
+                <option value="Hair Cut & Blowout">Hair Cut &amp; Blowout</option>
+                <option value="Hydra-Glow Facial">Luminous Hydra-Glow Facial</option>
+                <option value="Grooming & Beard">Executive Grooming &amp; Beard Sculpt</option>
+                <option value="Bridal / Event Prep">Bridal / Event Styling</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="apptDate">Preferred Date</label>
+              <input type="date" id="apptDate" required />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="apptNotes">Notes or Preferred Stylist</label>
+            <textarea id="apptNotes" rows="3" placeholder="Preferred time slot, hair length, or special requests..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-accent" style="width: 100%;">Submit Demo Appointment Request</button>
+          <div class="appt-success" id="apptSuccess">
+            ✓ Demo booking simulated! In a live client site, this sends directly to the salon's booking desk or WhatsApp.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <a href="#home" class="brand-logo" style="margin-bottom: 0.75rem;">
+            <span class="brand-mark">🌸</span>
+            <span>VELOURA <span style="color: var(--accent);">ATELIER</span></span>
+          </a>
+          <p style="max-width: 300px;">
+            Contemporary hair, skin, and grooming studio concept crafted to demonstrate responsive layout and booking flow.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#about">Why Veloura</a></li>
+            <li><a href="#services">Services &amp; Rates</a></li>
+            <li><a href="#process">4-Step Process</a></li>
+            <li><a href="#artists">Stylists</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Treatments</h4>
+          <ul>
+            <li><a href="#services">Cut &amp; Blowout</a></li>
+            <li><a href="#services">Hydra-Glow Facial</a></li>
+            <li><a href="#services">Men's Grooming</a></li>
+            <li><a href="#book">Book Appointment</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Hours</h4>
+          <ul>
+            <li>Tue–Fri: 9am – 8pm</li>
+            <li>Sat–Sun: 8:30am – 8:30pm</li>
+            <li>Mon: Closed</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 VELOURA ATELIER (Concept Demo). All names, prices &amp; details are sample placeholders only.</div>
+        <div>Full-Width Responsive Demo • Mobile, Tablet &amp; Desktop</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       INTERACTIVE JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    // 1. Client Demo Disclaimer Modal
+    const demoModal = document.getElementById('demoModal');
+    const acceptDemoBtn = document.getElementById('acceptDemoBtn');
+
+    acceptDemoBtn.addEventListener('click', () => {
+      demoModal.classList.add('hidden');
+    });
+
+    // 2. Mobile Menu Toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // 3. Service Category Filter
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const serviceCards = document.querySelectorAll('.service-item-card');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        serviceCards.forEach(card => {
+          const cat = card.getAttribute('data-filter');
+          if (filter === 'all' || cat === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 4. Demo Appointment Form Handler
+    const apptForm = document.getElementById('apptForm');
+    const apptSuccess = document.getElementById('apptSuccess');
+
+    apptForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      apptSuccess.style.display = 'block';
+      apptForm.reset();
+    });
+  </script>
+</body>
+</html>
